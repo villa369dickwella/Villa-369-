@@ -80,3 +80,34 @@
 .property-card .card p{min-height:0}
 .property-card .property-link{display:inline-block;font-size:11px;font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:4px;color:var(--green)}
 @media(max-width:560px){.property-card img{height:125px}.property-card .card{padding:11px}.property-card .card h3{font-size:17px}}
+/* Villa 369 – Header Logo */
+header .brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+header .brand img {
+    width: 150px !important;
+    height: auto !important;
+    max-height: 85px;
+    object-fit: contain;
+    display: block;
+}
+
+header {
+    min-height: 95px;
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 600px) {
+    header .brand img {
+        width: 115px !important;
+        max-height: 70px;
+    }
+
+    header {
+        min-height: 80px;
+    }
+}
