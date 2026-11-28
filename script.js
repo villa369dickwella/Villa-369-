@@ -1,23 +1,35 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Existing Explore category filters
-  const tabs = document.querySelectorAll('.tabs button');
-  const cards = document.querySelectorAll('.cards article');
+// Explore category filters
+const tabs = document.querySelectorAll('.tabs button');
+const cards = document.querySelectorAll('.cards article');
+const foodMenu = document.getElementById('food-menu');
+
+function applyFilter(filter) {
+  cards.forEach((card) => {
+    const show = filter === 'all' || card.dataset.category === filter;
+    card.style.display = show ? '' : 'none';
+  });
+
+  // Show Food & Drinks section only for All or Food
+  if (foodMenu) {
+    foodMenu.style.display =
+      filter === 'all' || filter === 'food' ? '' : 'none';
+  }
 
   tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const filter = tab.dataset.filter;
-
-      tabs.forEach((item) => {
-        const active = item === tab;
-        item.classList.toggle('active', active);
-        item.setAttribute('aria-pressed', String(active));
-      });
-
-      cards.forEach((card) => {
-        card.hidden = filter !== 'all' && card.dataset.category !== filter;
-      });
-    });
+    const active = tab.dataset.filter === filter;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-pressed', String(active));
   });
+}
+
+tabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    applyFilter(tab.dataset.filter);
+  });
+});
+
+applyFilter('all');
 
   // Existing mobile navigation
   const toggle = document.querySelector('.menu-toggle');
