@@ -100,9 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('section.food, .food');
 
   function applyFilter(filter) {
-    // Property photographs are visible only in Gallery mode.
-    document.body.classList.toggle('show-property-photos', filter === 'property');
-
     // Update active tab state.
     tabs.forEach((tab) => {
       const active = tab.dataset.filter === filter;
@@ -110,20 +107,20 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.setAttribute('aria-pressed', String(active));
     });
 
-    // Show only cards belonging to the selected category.
+    // All is a clean landing tab: show no category cards.
+    // Each named tab shows only its own category.
     cards.forEach((card) => {
       const show =
-        filter === 'all' ||
+        filter !== 'all' &&
         card.dataset.category === filter;
 
       card.hidden = !show;
       card.style.display = show ? '' : 'none';
     });
 
-    // The full Food & Drinks menu belongs to All and Food only.
+    // Show the full Food Menu only when Food Menu is selected.
     if (foodSection) {
-      const showFoodMenu =
-        filter === 'all' || filter === 'food';
+      const showFoodMenu = filter === 'food';
 
       foodSection.hidden = !showFoodMenu;
       foodSection.style.display = showFoodMenu ? '' : 'none';
