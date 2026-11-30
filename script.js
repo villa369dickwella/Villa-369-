@@ -1,37 +1,111 @@
+// Villa 369 website interactions
 document.addEventListener('DOMContentLoaded', () => {
-// Explore category filters
-const tabs = document.querySelectorAll('.tabs button');
-const cards = document.querySelectorAll('.cards article');
-const foodMenu = document.getElementById('food-menu');
+  // HERO PHOTO SLIDESHOW
+  // Uses the existing image files already referenced by index.html.
+  const hero = document.querySelector('.hero');
+  const heroImage = hero?.querySelector('img');
 
-function applyFilter(filter) {
-  cards.forEach((card) => {
-    const show = filter === 'all' || card.dataset.category === filter;
-    card.style.display = show ? '' : 'none';
-  });
+  if (hero && heroImage) {
+    const slides = [
+      'assets/villa369-hero.webp',
+      'assets/villa369-01.webp',
+      'assets/villa369-02.webp',
+      'assets/villa369-03.webp',
+      'assets/villa369-04.webp',
+      'assets/villa369-05.webp',
+      'assets/villa369-06.webp'
+    ];
 
-  // Show Food & Drinks section only for All or Food
-  if (foodMenu) {
-    foodMenu.style.display =
-      filter === 'all' || filter === 'food' ? '' : 'none';
+    let currentSlide = 0;
+    let timerId = null;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Keep the existing hero layout and add only a smooth image fade.
+    heroImage.style.transition = 'opacity 700ms ease-in-out';
+    heroImage.style.opacity = '1';
+
+    // Preload slides so the hero does not flash while changing photos.
+    slides.forEach((src) => {
+      const preload = new Image();
+      preload.src = src;
+    });
+
+    const showNextSlide = () => {
+      let nextSlide = (currentSlide + 1) % slides.length;
+
+      // Skip an image if its file is missing.
+      const candidate = new Image();
+      candidate.onload = () => {
+        heroImage.style.opacity = '0';
+        window.setTimeout(() => {
+          heroImage.src = slides[nextSlide];
+          heroImage.alt = 'Villa 369 property photograph';
+          heroImage.style.opacity = '1';
+          currentSlide = nextSlide;
+        }, 700);
+      };
+      candidate.onerror = () => {
+        nextSlide = (nextSlide + 1) % slides.length;
+        if (nextSlide !== currentSlide) {
+          const fallback = new Image();
+          fallback.onload = () => {
+            heroImage.style.opacity = '0';
+            window.setTimeout(() => {
+              heroImage.src = slides[nextSlide];
+              heroImage.alt = 'Villa 369 property photograph';
+              heroImage.style.opacity = '1';
+              currentSlide = nextSlide;
+            }, 700);
+          };
+          fallback.src = slides[nextSlide];
+        }
+      };
+      candidate.src = slides[nextSlide];
+    };
+
+    if (!reduceMotion && slides.length > 1) {
+      timerId = window.setInterval(showNextSlide, 5000);
+    }
+
+    // Pause automatic changes when the browser tab is hidden.
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && timerId) {
+        window.clearInterval(timerId);
+        timerId = null;
+      } else if (!document.hidden && !reduceMotion && !timerId) {
+        timerId = window.setInterval(showNextSlide, 5000);
+      }
+    });
+  }
+
+  // EXPLORE CATEGORY FILTERS
+  const tabs = document.querySelectorAll('.tabs button');
+  const cards = document.querySelectorAll('.cards article');
+
+  function applyFilter(filter) {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.filter === filter;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-pressed', String(active));
+    });
+
+    cards.forEach((card) => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !show;
+      card.style.display = show ? '' : 'none';
+    });
   }
 
   tabs.forEach((tab) => {
-    const active = tab.dataset.filter === filter;
-    tab.classList.toggle('active', active);
-    tab.setAttribute('aria-pressed', String(active));
+    tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
   });
-}
 
-tabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
-    applyFilter(tab.dataset.filter);
-  });
-});
+  if (tabs.length) {
+    const activeTab = document.querySelector('.tabs button.active');
+    applyFilter(activeTab?.dataset.filter || 'all');
+  }
 
-applyFilter('all');
-
-  // Existing mobile navigation
+  // MOBILE NAVIGATION
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.top-nav');
 
@@ -45,117 +119,5 @@ applyFilter('all');
       nav.classList.remove('open');
       toggle?.setAttribute('aria-expanded', 'false');
     });
-  });
-
-  // Villa 369 property photo slideshow
-  const lightbox = document.getElementById('villa-lightbox');
-  if (!lightbox) return;
-
-  const galleryImages = Array.from(
-    document.querySelectorAll('.property-gallery .gallery-item img')
-  );
-  const imageEl = lightbox.querySelector('.lightbox-image');
-  const captionEl = lightbox.querySelector('.lightbox-caption');
-  const counterEl = lightbox.querySelector('.lightbox-counter');
-  const closeBtn = lightbox.querySelector('.lightbox-close');
-  const prevBtn = lightbox.querySelector('.lightbox-prev');
-  const nextBtn = lightbox.querySelector('.lightbox-next');
-
-  if (!galleryImages.length) return;
-
-  let currentIndex = 0;
-  let lastFocusedElement = null;
-
-  function showPhoto(index) {
-    currentIndex = (index + galleryImages.length) % galleryImages.length;
-    const source = galleryImages[currentIndex];
-
-    imageEl.src = source.currentSrc || source.src;
-    imageEl.alt = source.alt || 'Villa 369 property photo';
-
-    const caption = source.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || '';
-    captionEl.textContent = caption;
-    counterEl.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
-
-    prevBtn.disabled = galleryImages.length < 2;
-    nextBtn.disabled = galleryImages.length < 2;
-  }
-
-  function openSlideshow(index) {
-    lastFocusedElement = document.activeElement;
-    showPhoto(index);
-    lightbox.classList.add('is-open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('lightbox-open');
-    closeBtn.focus();
-  }
-
-  function closeSlideshow() {
-    lightbox.classList.remove('is-open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('lightbox-open');
-    imageEl.removeAttribute('src');
-    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-      lastFocusedElement.focus();
-    }
-  }
-
-  function goPrevious() {
-    showPhoto(currentIndex - 1);
-  }
-
-  function goNext() {
-    showPhoto(currentIndex + 1);
-  }
-
-  // Clicking any photo in the main gallery opens at that photo.
-  galleryImages.forEach((image, index) => {
-    image.classList.add('lightbox-trigger');
-    image.setAttribute('tabindex', '0');
-    image.setAttribute('role', 'button');
-    image.setAttribute('aria-label', `Open photo ${index + 1} in slideshow`);
-
-    image.addEventListener('click', () => openSlideshow(index));
-    image.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openSlideshow(index);
-      }
-    });
-  });
-
-  // Clicking a Property card opens the matching image in the same slideshow.
-  document.querySelectorAll('.property-card-link').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const cardImage = link.querySelector('img');
-      if (!cardImage) return;
-
-      const cardSource = new URL(cardImage.getAttribute('src'), window.location.href).href;
-      const matchingIndex = galleryImages.findIndex((image) => {
-        return new URL(image.getAttribute('src'), window.location.href).href === cardSource;
-      });
-
-      if (matchingIndex !== -1) {
-        event.preventDefault();
-        openSlideshow(matchingIndex);
-      }
-    });
-  });
-
-  closeBtn.addEventListener('click', closeSlideshow);
-  prevBtn.addEventListener('click', goPrevious);
-  nextBtn.addEventListener('click', goNext);
-
-  // Clicking the dark backdrop closes the slideshow; clicks on the photo do not.
-  lightbox.addEventListener('click', (event) => {
-    if (event.target === lightbox) closeSlideshow();
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (!lightbox.classList.contains('is-open')) return;
-
-    if (event.key === 'Escape') closeSlideshow();
-    if (event.key === 'ArrowLeft') goPrevious();
-    if (event.key === 'ArrowRight') goNext();
   });
 });
