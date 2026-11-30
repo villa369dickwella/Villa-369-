@@ -12,9 +12,12 @@
 .button.light{background:#f6f1e7;color:#17372d;border:1px solid #f6f1e7}
 .booking .booking-note{font-size:.85rem;margin-top:16px;color:rgba(246,241,231,.68)}
 @media(max-width:640px){.nav-book{padding:8px 10px;font-size:.85rem}.hero-actions{align-items:stretch}.hero-actions .button{width:100%;text-align:center}.booking{padding:58px 6%}.booking-actions{flex-direction:column}.booking-actions .button{width:100%;box-sizing:border-box}}
-/* Initial Explore view: hide property thumbnails until Gallery is selected or a card is opened. */
-body:not(.show-property-photos) .property-card-link > img {
+/* Initial Explore view: keep property thumbnails hidden until Gallery is selected. */
+.cards .property-card .property-card-link > img {
   display: none !important;
+}
+body.show-property-photos .cards .property-card .property-card-link > img {
+  display: block !important;
 }
 
 </style>

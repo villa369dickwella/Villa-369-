@@ -100,6 +100,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('section.food, .food');
 
   function applyFilter(filter) {
+    // Property photographs are visible only in Gallery mode.
+    document.body.classList.toggle('show-property-photos', filter === 'property');
+
     // Update active tab state.
     tabs.forEach((tab) => {
       const active = tab.dataset.filter === filter;
