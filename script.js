@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/villa369-05.webp',
       'assets/villa369-06.webp'
     ];
-
     let currentSlide = 0;
     let timerId = null;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const preload = new Image();
       preload.src = src;
     });
-
     const showNextSlide = () => {
       let nextSlide = (currentSlide + 1) % slides.length;
       const candidate = new Image();
@@ -61,14 +59,12 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       candidate.src = slides[nextSlide];
     };
-
     const initialSlide = slides.indexOf(heroImage.getAttribute('src'));
     if (initialSlide >= 0) currentSlide = initialSlide;
 
     if (!reduceMotion && slides.length > 1) {
       timerId = window.setInterval(showNextSlide, 5000);
     }
-
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && timerId) {
         window.clearInterval(timerId);
@@ -79,9 +75,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // EXPLORE CATEGORY FILTERS
+  // EXPLORE CATEGORY FILTERS — controls both cards and the full food menu.
   const tabs = document.querySelectorAll('.tabs button');
   const cards = document.querySelectorAll('.cards article');
+  const foodSection = document.querySelector('.food');
 
   function applyFilter(filter) {
     tabs.forEach((tab) => {
@@ -89,11 +86,19 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.classList.toggle('active', active);
       tab.setAttribute('aria-pressed', String(active));
     });
+
     cards.forEach((card) => {
       const show = filter === 'all' || card.dataset.category === filter;
       card.hidden = !show;
       card.style.display = show ? '' : 'none';
     });
+
+    // Show the full Food & Drinks menu only for All or Food.
+    if (foodSection) {
+      const showFoodMenu = filter === 'all' || filter === 'food';
+      foodSection.hidden = !showFoodMenu;
+      foodSection.style.display = showFoodMenu ? '' : 'none';
+    }
   }
 
   tabs.forEach((tab) => {
@@ -108,7 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // MOBILE NAVIGATION
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.top-nav');
-
   toggle?.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
@@ -121,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // PHOTO VIEWER: property gallery, Explore property cards, food photos and hero.
+  // PHOTO VIEWER: property cards, food photos and hero.
   const photoSelector = [
     '.gallery-item img',
     '.property-card img',
