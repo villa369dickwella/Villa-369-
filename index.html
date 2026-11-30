@@ -12,6 +12,11 @@
 .button.light{background:#f6f1e7;color:#17372d;border:1px solid #f6f1e7}
 .booking .booking-note{font-size:.85rem;margin-top:16px;color:rgba(246,241,231,.68)}
 @media(max-width:640px){.nav-book{padding:8px 10px;font-size:.85rem}.hero-actions{align-items:stretch}.hero-actions .button{width:100%;text-align:center}.booking{padding:58px 6%}.booking-actions{flex-direction:column}.booking-actions .button{width:100%;box-sizing:border-box}}
+/* Initial Explore view: hide property thumbnails until Gallery is selected or a card is opened. */
+body:not(.show-property-photos) .property-card-link > img {
+  display: none !important;
+}
+
 </style>
 </head>
 <body>
@@ -160,4 +165,39 @@
 <p class="note">For current availability and prices, please contact us directly.</p><a class="button dark" href="https://wa.me/94716455902?text=Hello%20Villa%20369%2C%20please%20share%20your%20food%20menu%20and%20prices.">Ask about the menu on WhatsApp</a></section>
 <section class="booking" id="book"><div class="booking-inner"><small>YOUR STAY STARTS HERE</small><h2>Book Your Stay at Villa 369</h2><p>Choose your preferred booking platform to check availability, view current rates and reserve the entire villa.</p><div class="booking-actions"><a class="button gold" href="https://www.booking.com/hotel/lk/villa-369-dickwella.en-gb.html" target="_blank" rel="noopener noreferrer">Book on Booking.com ↗</a><a class="button light" href="https://www.airbnb.com/rooms/1801290838687962058" target="_blank" rel="noopener noreferrer">Book on Airbnb ↗</a><a class="button outline" href="https://wa.me/94716455902?text=Hello%20Villa%20369%2C%20I%27d%20like%20to%20enquire%20about%20availability%20and%20rates%20for%20a%20stay.%20Please%20share%20the%20booking%20details." target="_blank" rel="noopener noreferrer">Enquire via WhatsApp ↗</a></div><p class="booking-note">Booking availability, prices and reservation conditions are shown by each booking platform.</p></div></section>
 <section class="contact"><div><small>WE'D LOVE TO HEAR FROM YOU</small><h2>Plan your visit.</h2><p>Contact Villa 369 for enquiries, food availability and bookings.</p></div><a class="button gold" href="https://wa.me/94716455902">Chat on WhatsApp</a></section>
-</main><footer><strong>VILLA 369 <span>DICKWELLA · SRI LANKA</span></strong><p>Discover. Explore. Experience.</p><a href="https://wa.me/94716455902">+94 71 645 5902</a></footer><script src="script.js"></script></body></html>
+</main><footer><strong>VILLA 369 <span>DICKWELLA · SRI LANKA</span></strong><p>Discover. Explore. Experience.</p><a href="https://wa.me/94716455902">+94 71 645 5902</a></footer><script>
+  // Open the existing Explore section on page load without changing the layout.
+  window.addEventListener('load', () => {
+    const exploreSection = document.getElementById('explore');
+    if (exploreSection && !window.location.hash) {
+      window.scrollTo(0, exploreSection.offsetTop);
+    }
+  });
+</script>
+<script>
+  // Reveal property photos only when Gallery is selected or a property card is clicked.
+  document.addEventListener('DOMContentLoaded', () => {
+    const body = document.body;
+    const tabs = document.querySelectorAll('.tabs button');
+    const propertyCards = document.querySelectorAll('.property-card .property-card-link');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.filter === 'property') {
+          body.classList.add('show-property-photos');
+        } else {
+          body.classList.remove('show-property-photos');
+        }
+      });
+    });
+
+    propertyCards.forEach((card) => {
+      card.addEventListener('click', (event) => {
+        event.preventDefault();
+        body.classList.add('show-property-photos');
+      });
+    });
+  });
+</script>
+
+<script src="script.js"></script></body></html>
