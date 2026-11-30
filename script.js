@@ -1,112 +1,136 @@
 // Villa 369 website interactions
 document.addEventListener('DOMContentLoaded', () => {
+  // --------------------------------------------------
   // HERO PHOTO SLIDESHOW
+  // --------------------------------------------------
   const hero = document.querySelector('.hero');
   const heroImage = hero?.querySelector('img');
 
-  if (hero && heroImage) {
+  if (heroImage) {
     const slides = [
-      'assets/villa369-hero.webp',
       'assets/villa369-01.webp',
       'assets/villa369-02.webp',
       'assets/villa369-03.webp',
       'assets/villa369-04.webp',
       'assets/villa369-05.webp',
-      'assets/villa369-06.webp'
+      'assets/villa369-06.webp',
+      'assets/villa369-07.webp',
+      'assets/villa369-08.webp',
+      'assets/villa369-09.webp'
     ];
+
     let currentSlide = 0;
-    let timerId = null;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let slideshowTimer = null;
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
     heroImage.style.transition = 'opacity 700ms ease-in-out';
-    heroImage.style.opacity = '1';
+
+    const initialSrc = heroImage.getAttribute('src') || '';
+    const initialMatch = initialSrc.match(/villa369-(\d+)\.webp$/i);
+    if (initialMatch) {
+      const foundIndex = slides.indexOf(
+        `assets/villa369-${String(Number(initialMatch[1])).padStart(2, '0')}.webp`
+      );
+      if (foundIndex >= 0) currentSlide = foundIndex;
+    }
 
     slides.forEach((src) => {
       const preload = new Image();
       preload.src = src;
     });
-    const showNextSlide = () => {
-      let nextSlide = (currentSlide + 1) % slides.length;
-      const candidate = new Image();
-      candidate.onload = () => {
-        heroImage.style.opacity = '0';
-        window.setTimeout(() => {
-          heroImage.src = slides[nextSlide];
-          heroImage.alt = 'Villa 369 property photograph';
-          heroImage.style.opacity = '1';
-          currentSlide = nextSlide;
-        }, 700);
-      };
-      candidate.onerror = () => {
-        let attempts = 1;
-        const tryFallback = () => {
-          if (attempts >= slides.length) return;
-          nextSlide = (nextSlide + 1) % slides.length;
-          attempts++;
-          const fallback = new Image();
-          fallback.onload = () => {
-            heroImage.style.opacity = '0';
-            window.setTimeout(() => {
-              heroImage.src = slides[nextSlide];
-              heroImage.alt = 'Villa 369 property photograph';
-              heroImage.style.opacity = '1';
-              currentSlide = nextSlide;
-            }, 700);
-          };
-          fallback.onerror = tryFallback;
-          fallback.src = slides[nextSlide];
-        };
-        tryFallback();
-      };
-      candidate.src = slides[nextSlide];
-    };
-    const initialSlide = slides.indexOf(heroImage.getAttribute('src'));
-    if (initialSlide >= 0) currentSlide = initialSlide;
 
-    if (!reduceMotion && slides.length > 1) {
-      timerId = window.setInterval(showNextSlide, 5000);
-    }
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && timerId) {
-        window.clearInterval(timerId);
-        timerId = null;
-      } else if (!document.hidden && !reduceMotion && !timerId) {
-        timerId = window.setInterval(showNextSlide, 5000);
+    function showNextSlide() {
+      let attempts = 0;
+
+      function trySlide() {
+        if (attempts >= slides.length) return;
+
+        const nextIndex = (currentSlide + 1 + attempts) % slides.length;
+        attempts += 1;
+
+        const candidate = new Image();
+        candidate.onload = () => {
+          heroImage.style.opacity = '0';
+          window.setTimeout(() => {
+            heroImage.src = slides[nextIndex];
+            heroImage.alt = 'Villa 369 property photograph';
+            heroImage.style.opacity = '1';
+            currentSlide = nextIndex;
+          }, 700);
+        };
+        candidate.onerror = trySlide;
+        candidate.src = slides[nextIndex];
       }
+
+      trySlide();
+    }
+
+    function startSlideshow() {
+      if (!reduceMotion && !slideshowTimer && slides.length > 1) {
+        slideshowTimer = window.setInterval(showNextSlide, 5000);
+      }
+    }
+
+    function stopSlideshow() {
+      if (slideshowTimer) {
+        window.clearInterval(slideshowTimer);
+        slideshowTimer = null;
+      }
+    }
+
+    startSlideshow();
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopSlideshow();
+      else startSlideshow();
     });
   }
 
-  // EXPLORE CATEGORY FILTERS — controls both cards and the full food menu.
+  // --------------------------------------------------
+  // EXPLORE CATEGORY FILTERS
+  // --------------------------------------------------
   const tabs = document.querySelectorAll('.tabs button');
   const cards = document.querySelectorAll('.cards article');
-  const foodSection = document.querySelector('.food');
+
+  // Support either the food section ID or its existing .food class.
+  const foodSection =
+    document.getElementById('food-menu') ||
+    document.querySelector('section.food, .food');
 
   function applyFilter(filter) {
+    // Update active tab state.
     tabs.forEach((tab) => {
       const active = tab.dataset.filter === filter;
       tab.classList.toggle('active', active);
       tab.setAttribute('aria-pressed', String(active));
     });
 
+    // Show only cards belonging to the selected category.
     cards.forEach((card) => {
-      const show = filter === 'all' || card.dataset.category === filter;
+      const show =
+        filter === 'all' ||
+        card.dataset.category === filter;
+
       card.hidden = !show;
       card.style.display = show ? '' : 'none';
     });
 
-  
-// Control the complete Food & Drinks section
-const foodSection = document.getElementById('food-menu');
-
-if (foodSection) {
-    const showFoodMenu =
+    // The full Food & Drinks menu belongs to All and Food only.
+    if (foodSection) {
+      const showFoodMenu =
         filter === 'all' || filter === 'food';
 
-    foodSection.hidden = !showFoodMenu;
-    foodSection.style.display =
-        showFoodMenu ? '' : 'none';
-    } }
+      foodSection.hidden = !showFoodMenu;
+      foodSection.style.display = showFoodMenu ? '' : 'none';
+    }
+  }
+
   tabs.forEach((tab) => {
-    tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
+    tab.addEventListener('click', () => {
+      applyFilter(tab.dataset.filter || 'all');
+    });
   });
 
   if (tabs.length) {
@@ -114,22 +138,28 @@ if (foodSection) {
     applyFilter(activeTab?.dataset.filter || 'all');
   }
 
+  // --------------------------------------------------
   // MOBILE NAVIGATION
-  const toggle = document.querySelector('.menu-toggle');
+  // --------------------------------------------------
+  const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.top-nav');
-  toggle?.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
+
+  menuToggle?.addEventListener('click', () => {
+    if (!nav) return;
+    const isOpen = nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
   });
 
   nav?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       nav.classList.remove('open');
-      toggle?.setAttribute('aria-expanded', 'false');
+      menuToggle?.setAttribute('aria-expanded', 'false');
     });
   });
 
-  // PHOTO VIEWER: property cards, food photos and hero.
+  // --------------------------------------------------
+  // PHOTO VIEWER
+  // --------------------------------------------------
   const photoSelector = [
     '.gallery-item img',
     '.property-card img',
@@ -137,7 +167,10 @@ if (foodSection) {
     '.hero > img'
   ].join(',');
 
-  const lightboxPhotos = Array.from(document.querySelectorAll(photoSelector));
+  const lightboxPhotos = Array.from(
+    document.querySelectorAll(photoSelector)
+  );
+
   if (!lightboxPhotos.length) return;
 
   const lightbox = document.createElement('div');
@@ -145,6 +178,7 @@ if (foodSection) {
   lightbox.setAttribute('role', 'dialog');
   lightbox.setAttribute('aria-modal', 'true');
   lightbox.setAttribute('aria-label', 'Photo viewer');
+
   lightbox.innerHTML = `
     <button type="button" class="v369-close" aria-label="Close photo viewer">&times;</button>
     <button type="button" class="v369-prev" aria-label="Previous photo">&#10094;</button>
@@ -152,25 +186,29 @@ if (foodSection) {
     <button type="button" class="v369-next" aria-label="Next photo">&#10095;</button>
     <div class="v369-counter" aria-live="polite"></div>
   `;
+
   document.body.appendChild(lightbox);
 
   const largeImage = lightbox.querySelector('.v369-large-image');
   const counter = lightbox.querySelector('.v369-counter');
-  let activeIndex = 0;
+  let activePhotoIndex = 0;
   let touchStartX = 0;
-  let previousOverflow = '';
+  let previousBodyOverflow = '';
 
   function showPhoto(index) {
-    activeIndex = (index + lightboxPhotos.length) % lightboxPhotos.length;
-    const selected = lightboxPhotos[activeIndex];
-    largeImage.src = selected.currentSrc || selected.src;
-    largeImage.alt = selected.alt || 'Villa 369 photograph';
-    counter.textContent = `${activeIndex + 1} / ${lightboxPhotos.length}`;
+    activePhotoIndex =
+      (index + lightboxPhotos.length) % lightboxPhotos.length;
+
+    const selectedPhoto = lightboxPhotos[activePhotoIndex];
+    largeImage.src = selectedPhoto.currentSrc || selectedPhoto.src;
+    largeImage.alt = selectedPhoto.alt || 'Villa 369 photograph';
+    counter.textContent =
+      `${activePhotoIndex + 1} / ${lightboxPhotos.length}`;
   }
 
   function openPhoto(index) {
     showPhoto(index);
-    previousOverflow = document.body.style.overflow;
+    previousBodyOverflow = document.body.style.overflow;
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
     lightbox.querySelector('.v369-close').focus();
@@ -178,7 +216,7 @@ if (foodSection) {
 
   function closePhoto() {
     lightbox.classList.remove('open');
-    document.body.style.overflow = previousOverflow;
+    document.body.style.overflow = previousBodyOverflow;
   }
 
   lightboxPhotos.forEach((photo, index) => {
@@ -189,9 +227,20 @@ if (foodSection) {
     });
   });
 
-  lightbox.querySelector('.v369-close').addEventListener('click', closePhoto);
-  lightbox.querySelector('.v369-prev').addEventListener('click', () => showPhoto(activeIndex - 1));
-  lightbox.querySelector('.v369-next').addEventListener('click', () => showPhoto(activeIndex + 1));
+  lightbox.querySelector('.v369-close').addEventListener(
+    'click',
+    closePhoto
+  );
+
+  lightbox.querySelector('.v369-prev').addEventListener(
+    'click',
+    () => showPhoto(activePhotoIndex - 1)
+  );
+
+  lightbox.querySelector('.v369-next').addEventListener(
+    'click',
+    () => showPhoto(activePhotoIndex + 1)
+  );
 
   lightbox.addEventListener('click', (event) => {
     if (event.target === lightbox) closePhoto();
@@ -199,19 +248,23 @@ if (foodSection) {
 
   document.addEventListener('keydown', (event) => {
     if (!lightbox.classList.contains('open')) return;
+
     if (event.key === 'Escape') closePhoto();
-    if (event.key === 'ArrowLeft') showPhoto(activeIndex - 1);
-    if (event.key === 'ArrowRight') showPhoto(activeIndex + 1);
+    if (event.key === 'ArrowLeft') showPhoto(activePhotoIndex - 1);
+    if (event.key === 'ArrowRight') showPhoto(activePhotoIndex + 1);
   });
 
+  // Swipe left/right on touch screens.
   lightbox.addEventListener('touchstart', (event) => {
     touchStartX = event.changedTouches[0].screenX;
   }, { passive: true });
 
   lightbox.addEventListener('touchend', (event) => {
-    const distance = event.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(distance) > 50) {
-      showPhoto(activeIndex + (distance < 0 ? 1 : -1));
+    const swipeDistance =
+      event.changedTouches[0].screenX - touchStartX;
+
+    if (Math.abs(swipeDistance) > 50) {
+      showPhoto(activePhotoIndex + (swipeDistance < 0 ? 1 : -1));
     }
   }, { passive: true });
 });
