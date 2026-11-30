@@ -107,24 +107,27 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.setAttribute('aria-pressed', String(active));
     });
 
-    // All is a clean landing tab: show no category cards.
-    // Each named tab shows only its own category.
+    // ALL shows the four service/category cards only.
+    // Property cards and their photos appear only in the Gallery tab.
     cards.forEach((card) => {
-      const show =
-        filter !== 'all' &&
-        card.dataset.category === filter;
+      const category = card.dataset.category;
+      const show = filter === 'all'
+        ? category !== 'property'
+        : category === filter;
 
       card.hidden = !show;
       card.style.display = show ? '' : 'none';
     });
 
-    // Show the full Food Menu only when Food Menu is selected.
+    // Show the full food menu only when Food Menu is selected.
     if (foodSection) {
       const showFoodMenu = filter === 'food';
-
       foodSection.hidden = !showFoodMenu;
       foodSection.style.display = showFoodMenu ? '' : 'none';
     }
+
+    // Keep property thumbnails hidden outside the Gallery tab.
+    document.body.classList.toggle('show-property-photos', filter === 'property');
   }
 
   tabs.forEach((tab) => {
