@@ -242,3 +242,63 @@ header {
   .v369-lightbox { padding: 45px 10px; }
   .v369-lightbox img { max-height: 80vh; }
 }
+/* Villa 369 clickable photo viewer */
+.v369-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 64px;
+  background: rgba(0, 0, 0, 0.96);
+}
+.v369-lightbox.open { display: flex; }
+.v369-lightbox .v369-large-image {
+  display: block;
+  max-width: 100%;
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+}
+.v369-lightbox button {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.13);
+  font: 28px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.v369-lightbox button:hover { background: rgba(255,255,255,.28); }
+.v369-lightbox button:focus-visible { outline: 2px solid #c5a45b; outline-offset: 3px; }
+.v369-lightbox .v369-close { top: 18px; right: 22px; font-size: 34px; }
+.v369-lightbox .v369-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.v369-lightbox .v369-next { right: 18px; top: 50%; transform: translateY(-50%); }
+.v369-lightbox .v369-counter {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  color: #fff;
+  text-align: center;
+  font: 13px/1.4 Arial, sans-serif;
+  letter-spacing: .08em;
+}
+.gallery-item img, .property-card img, .menu-photo, .hero > img { cursor: zoom-in; }
+.hero .shade { pointer-events: none; }
+@media (max-width: 600px) {
+  .v369-lightbox { padding: 58px 12px; }
+  .v369-lightbox .v369-large-image { max-height: 78vh; }
+  .v369-lightbox .v369-prev { left: 7px; }
+  .v369-lightbox .v369-next { right: 7px; }
+  .v369-lightbox button { width: 44px; height: 44px; }
+}
