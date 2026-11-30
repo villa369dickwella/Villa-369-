@@ -90,5 +90,92 @@ document.addEventListener("DOMContentLoaded", () => {
       toggle?.setAttribute("aria-expanded", "false");
     });
   });
+// VILLA 369 PHOTO VIEWER
+const photoSelector =
+  '.hero > img, .property-card-link img, .menu-photo';
 
+const photos = [...document.querySelectorAll(photoSelector)];
+
+let currentPhoto = 0;
+
+const lightbox = document.createElement('div');
+lightbox.className = 'v369-lightbox';
+
+lightbox.innerHTML = `
+  <button class="v369-close" aria-label="Close">&times;</button>
+  <button class="v369-prev" aria-label="Previous">&#10094;</button>
+  <img alt="Villa 369 photograph">
+  <button class="v369-next" aria-label="Next">&#10095;</button>
+  <div class="v369-counter"></div>
+`;
+
+document.body.appendChild(lightbox);
+
+const viewerImage = lightbox.querySelector('img');
+const counter = lightbox.querySelector('.v369-counter');
+
+function showPhoto(index) {
+  currentPhoto = (index + photos.length) % photos.length;
+
+  viewerImage.src = photos[currentPhoto].src;
+  viewerImage.alt = photos[currentPhoto].alt || 'Villa 369 photograph';
+
+  counter.textContent =
+    `${currentPhoto + 1} / ${photos.length}`;
+}
+
+function openViewer(index) {
+  showPhoto(index);
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeViewer() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+photos.forEach((photo, index) => {
+  photo.addEventListener('click', (event) => {
+    event.preventDefault();
+    openViewer(index);
+  });
+});
+
+lightbox.querySelector('.v369-close')
+  .addEventListener('click', closeViewer);
+
+lightbox.querySelector('.v369-prev')
+  .addEventListener('click', () => showPhoto(currentPhoto - 1));
+
+lightbox.querySelector('.v369-next')
+  .addEventListener('click', () => showPhoto(currentPhoto + 1));
+
+lightbox.addEventListener('click', (event) => {
+  if (event.target === lightbox) closeViewer();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (!lightbox.classList.contains('open')) return;
+
+  if (event.key === 'Escape') closeViewer();
+  if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
+  if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
+});
+
+// Mobile swipe support
+let touchStartX = 0;
+
+lightbox.addEventListener('touchstart', (event) => {
+  touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+lightbox.addEventListener('touchend', (event) => {
+  const difference =
+    event.changedTouches[0].screenX - touchStartX;
+
+  if (Math.abs(difference) > 50) {
+    showPhoto(currentPhoto + (difference < 0 ? 1 : -1));
+  }
+}, { passive: true });
 });
