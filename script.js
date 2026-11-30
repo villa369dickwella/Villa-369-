@@ -5,13 +5,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (heroImage) {
     const images = [
-      "assets/villa369-hero.png",
-      "assets/villa369-01.webp",
-      "assets/villa369-02.webp",
-      "assets/villa369-03.webp",
-      "assets/villa369-04.webp",
-      "assets/villa369-05.webp",
-      "assets/villa369-06.webp"
+      'assets/villa369-01.webp',
+'assets/villa369-02.webp',
+'assets/villa369-03.webp',
+'assets/villa369-04.webp',
+'assets/villa369-05.webp',
+'assets/villa369-06.webp',
+'assets/villa369-07.webp',
+'assets/villa369-08.webp',
+'assets/villa369-09.webp',
+'assets/villa369-10.webp',
+'assets/villa369-11.webp',
+'assets/villa369-12.webp',
+'assets/villa369-13.webp',
+'assets/villa369-14.webp',
+'assets/villa369-15.webp',
+'assets/villa369-16.webp',
+'assets/villa369-17.webp',
+'assets/villa369-18.webp',
+'assets/villa369-19.webp'
     ];
 
     let current = 0;
