@@ -93,14 +93,18 @@ document.addEventListener('DOMContentLoaded', () => {
       card.style.display = show ? '' : 'none';
     });
 
-    // Show the full Food & Drinks menu only for All or Food.
-    if (foodSection) {
-      const showFoodMenu = filter === 'all' || filter === 'food';
-      foodSection.hidden = !showFoodMenu;
-      foodSection.style.display = showFoodMenu ? '' : 'none';
-    }
-  }
+  
+// Control the complete Food & Drinks section
+const foodSection = document.getElementById('food-menu');
 
+if (foodSection) {
+    const showFoodMenu =
+        filter === 'all' || filter === 'food';
+
+    foodSection.hidden = !showFoodMenu;
+    foodSection.style.display =
+        showFoodMenu ? '' : 'none';
+    } }
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
   });
