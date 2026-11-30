@@ -107,27 +107,27 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.setAttribute('aria-pressed', String(active));
     });
 
-    // ALL shows the four service/category cards only.
-    // Property cards and their photos appear only in the Gallery tab.
+    // All shows the four service/category cards, but not property gallery cards.
+    // Gallery shows property cards. Each other tab shows only its own category card.
     cards.forEach((card) => {
-      const category = card.dataset.category;
-      const show = filter === 'all'
+      const category = (card.dataset.category || '').toLowerCase();
+      const selected = String(filter || 'all').toLowerCase();
+      const show = selected === 'all'
         ? category !== 'property'
-        : category === filter;
+        : selected === 'property'
+          ? category === 'property'
+          : category === selected;
 
       card.hidden = !show;
       card.style.display = show ? '' : 'none';
     });
 
-    // Show the full food menu only when Food Menu is selected.
+    // The full Food Menu is shown only when Food Menu is selected.
     if (foodSection) {
-      const showFoodMenu = filter === 'food';
+      const showFoodMenu = String(filter || 'all').toLowerCase() === 'food';
       foodSection.hidden = !showFoodMenu;
       foodSection.style.display = showFoodMenu ? '' : 'none';
     }
-
-    // Keep property thumbnails hidden outside the Gallery tab.
-    document.body.classList.toggle('show-property-photos', filter === 'property');
   }
 
   tabs.forEach((tab) => {
