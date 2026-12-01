@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Villa 369 in Dickwella, Sri Lanka. Food, drinks and local experiences."><title>Villa 369 | Dickwella</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><style>
+.nav-book{display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;border:1px solid #c8a96a;border-radius:3px;color:#c8a96a;text-decoration:none;font-weight:600;margin-right:8px}
+.hero-actions,.booking-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.button.outline{background:transparent;border:1px solid rgba(255,255,255,.8);color:#fff}
+.booking{padding:76px 7%;background:#102b24;color:#f6f1e7;text-align:center}
+.booking-inner{max-width:850px;margin:0 auto}
+.booking h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);margin:12px 0}
+.booking p{max-width:650px;margin:0 auto 24px;line-height:1.7;color:rgba(246,241,231,.86)}
+.booking-actions{justify-content:center;margin:28px 0 18px}
+.booking-actions .button{min-width:210px;text-align:center;text-decoration:none}
+.button.light{background:#f6f1e7;color:#17372d;border:1px solid #f6f1e7}
+.booking .booking-note{font-size:.85rem;margin-top:16px;color:rgba(246,241,231,.68)}
+@media(max-width:640px){.nav-book{padding:8px 10px;font-size:.85rem}.hero-actions{align-items:stretch}.hero-actions .button{width:100%;text-align:center}.booking{padding:58px 6%}.booking-actions{flex-direction:column}.booking-actions .button{width:100%;box-sizing:border-box}}
+/* Initial Explore view: keep property thumbnails hidden until Gallery is selected. */
+.cards .property-card .property-card-link > img {
+  display: none !important;
+}
+body.show-property-photos .cards .property-card .property-card-link > img {
+  display: block !important;
+}
+
+</style>
+</head>
+<body>
+<header><a class="brand" href="#home"><img src="assets/villa369-logo-cropped.png" alt="Villa 369 Dickwella"></a><nav class="top-nav"><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#explore">Explore</a><a class="nav-book" href="#book">Book your stay</a><a class="nav-cta" href="https://wa.me/94716455902">WhatsApp us</a></nav><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button></header>
+<main>
+<section class="hero" id="home"><img src="assets/villa369-01.webp" alt="Villa 369 property"><div class="shade"></div><div class="hero-copy"><small>VILLA 369 · DICKWELLA · SRI LANKA</small><h1>Discover.<br>Explore.<br><em>Experience.</em></h1><p>A welcoming place to enjoy good food, discover the south coast and make the most of your stay.</p><div class="hero-actions"><a class="button gold" href="#book">Book your stay</a><a class="button outline" href="https://wa.me/94716455902">Contact Villa 369</a></div></div></section>
+<section class="intro" id="about"><small>WELCOME TO VILLA 369</small><h2>Relax, enjoy and explore.</h2><p>Welcome to Villa 369 in Dickwella. Whether you're looking for a freshly prepared meal or ideas for enjoying the local area, we're happy to help make your stay memorable.</p></section>
+<section class="explore" id="explore"><small>MAKE THE MOST OF YOUR STAY</small><h2>Explore Villa 369</h2><p class="lead">Explore the villa, browse our food and drinks, and discover more ways to enjoy your stay.</p><nav class="tabs" aria-label="Explore categories"><button class="active" data-filter="all" aria-pressed="true">All</button><button data-filter="property" aria-pressed="false">01 · Gallery</button><button data-filter="food" aria-pressed="false">02 · Food Menu</button><button data-filter="Transport" aria-pressed="false">03 · Transport</button><button data-filter="tours" aria-pressed="false">04 · Tours</button><button data-filter="activities" aria-pressed="false">05 · Activities</button></nav>
+<div class="cards">
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Garden & outdoor spaces in the property gallery">
+    <img src="assets/villa369-01.webp" alt="Villa 369 Garden & outdoor spaces" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Garden & outdoor spaces</h3><p>Explore the landscaped outdoor areas.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Covered porch in the property gallery">
+    <img src="assets/villa369-02.webp" alt="Villa 369 Covered porch" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Covered porch</h3><p>Relax in the covered outdoor seating area.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Side garden in the property gallery">
+    <img src="assets/villa369-03.webp" alt="Villa 369 Side garden" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Side garden</h3><p>A closer look at the villa grounds.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Villa exterior in the property gallery">
+    <img src="assets/villa369-04.webp" alt="Villa 369 Villa exterior" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Villa exterior</h3><p>The exterior of Villa 369.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Evening terrace in the property gallery">
+    <img src="assets/villa369-05.webp" alt="Villa 369 Evening terrace" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Evening terrace</h3><p>Enjoy the warm evening atmosphere.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Villa entrance in the property gallery">
+    <img src="assets/villa369-06.webp" alt="Villa 369 Villa entrance" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Villa entrance</h3><p>A welcoming view of the entrance.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Bedroom in the property gallery">
+    <img src="assets/villa369-13.webp" alt="Villa 369 Bedroom" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Bedroom</h3><p>A comfortable, thoughtfully prepared bedroom.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Bedroom details in the property gallery">
+    <img src="assets/villa369-14.webp" alt="Villa 369 Bedroom details" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Bedroom details</h3><p>Comfortable interiors with teal accents.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Bedroom styling in the property gallery">
+    <img src="assets/villa369-15.webp" alt="Villa 369 Bedroom styling" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Bedroom styling</h3><p>A closer look at the bedroom.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Bedroom interior in the property gallery">
+    <img src="assets/villa369-16.webp" alt="Villa 369 Bedroom interior" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Bedroom interior</h3><p>Simple details for a restful stay.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Bedroom accents in the property gallery">
+    <img src="assets/villa369-17.webp" alt="Villa 369 Bedroom accents" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Bedroom accents</h3><p>A welcoming bedroom setting.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Bed & headboard in the property gallery">
+    <img src="assets/villa369-18.webp" alt="Villa 369 Bed & headboard" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Bed & headboard</h3><p>Warm wood details and comfortable bedding.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Wardrobe & storage in the property gallery">
+    <img src="assets/villa369-19.webp" alt="Villa 369 Wardrobe & storage" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Wardrobe & storage</h3><p>Practical storage space.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Bathroom shower in the property gallery">
+    <img src="assets/villa369-07.webp" alt="Villa 369 Bathroom shower" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Bathroom shower</h3><p>Bathroom interior and shower area.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Bathroom vanity in the property gallery">
+    <img src="assets/villa369-08.webp" alt="Villa 369 Bathroom vanity" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Bathroom vanity</h3><p>Vanity and finishing details.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Shower details in the property gallery">
+    <img src="assets/villa369-09.webp" alt="Villa 369 Shower details" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Shower details</h3><p>A closer look at the shower area.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Bathroom in the property gallery">
+    <img src="assets/villa369-10.webp" alt="Villa 369 Bathroom" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Bathroom</h3><p>Bathroom facilities.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Vanity in the property gallery">
+    <img src="assets/villa369-11.webp" alt="Villa 369 Vanity" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Vanity</h3><p>Bathroom vanity area.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="property" class="property-card">
+  <a class="property-card-link" href="#gallery" aria-label="View Bathroom lighting in the property gallery">
+    <img src="assets/villa369-12.webp" alt="Villa 369 Bathroom lighting" loading="lazy">
+    <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Bathroom lighting</h3><p>Soft ambient bathroom lighting.</p><span class="property-link">View property gallery ↗</span></div>
+  </a>
+</article>
+<article data-category="food"><div class="art food">FRESHLY PREPARED</div><div class="card"><small>01</small><h3>Food Menu</h3><p>Explore our breakfast, dinner and fresh juice selections.</p><a href="#food-menu">View food menu ↗</a></div></article>
+<article data-category="Transport"><div class="art vehicle">Getting around Dickwella</div><div class="card"><small>02</small><h3>Transport</h3><p>Transport services and local travel arrangements.</p><b>COMING SOON</b></div></article>
+<article data-category="tours"><div class="art tour">LOCAL DISCOVERIES</div><div class="card"><small>03</small><h3>Tours</h3><p>Local places and tour information will be added soon.</p><b>COMING SOON</b></div></article>
+<article data-category="activities"><div class="art activity">MAKE MEMORIES</div><div class="card"><small>04</small><h3>Activities</h3><p>Activities and experiences will be added soon.</p><b>COMING SOON</b></div></article></div></section>
+<section class="food" id="food-menu"><small>PREPARED WITH CARE</small><h2>Food Menu</h2><p class="lead">A selection of familiar favourites and Sri Lankan flavours.</p>
+<div class="menu-block"><div class="heading"><span>01</span><div><small>START YOUR DAY</small><h3>Breakfast</h3></div></div><div class="menu-grid">
+<article><img class="menu-photo" src="assets/sri-lankan-breakfast.jpg" alt="Sri Lankan breakfast"><h4>Sri Lankan Breakfast</h4><p>Pol sambol, dhal curry, fried egg, bread and pineapple juice.</p></article>
+<article><img class="menu-photo" src="assets/milk-rice-kiribath.jpg" alt="Milk rice with lunu miris"><h4>Milk Rice (Kiribath)</h4><p>Sri Lankan milk rice served with lunu miris and juice.</p></article>
+<article><img class="menu-photo" src="assets/english-breakfast.jpg" alt="Classic English breakfast"><h4>Classic English Breakfast</h4><p>Two fried eggs, two grilled sausages, fresh bread, grilled tomatoes, seasonal fruit, toast with butter, orange juice and tea or coffee.</p></article>
+<article><img class="menu-photo" src="assets/irish-breakfast.jpg" alt="Irish breakfast"><h4>Irish Breakfast</h4><p>Two fried eggs, two grilled sausages, back bacon, black pudding, white pudding, baked beans, grilled tomatoes, sautéed mushrooms, toast with butter, orange juice and tea or coffee.</p></article></div></div>
+<div class="menu-block"><div class="heading"><span>02</span><div><small>EVENING FAVOURITES</small><h3>Dinner</h3></div></div><div class="menu-grid">
+<article><img class="menu-photo" src="assets/rice-and-curry.jpg" alt="Sri Lankan rice and curry"><h4>Rice & Curry</h4><p>Choose white or red rice with fish ambulthiyal or Sri Lankan chicken curry, dhal curry, pol sambol, gotukola sambol, cucumber salad, papadam, boiled egg and a cup of tea.</p></article>
+<article><h4>Short Eats</h4><p>Ask us about the short eats available today.</p></article>
+<article><img class="menu-photo" src="assets/pol-roti.jpg" alt="Pol roti with curry"><h4>Pol Roti</h4><p>Classic pol roti with lunu miris, chicken curry, dhal curry or fish curry.</p></article>
+<article><img class="menu-photo" src="assets/kottu.jpg" alt="Sri Lankan kottu"><h4>Kottu</h4><p>Chicken kottu, cheese kottu, seafood kottu or vegetable kottu.</p></article>
+<article><img class="menu-photo" src="assets/noodles.jpg" alt="Sri Lankan-style noodles"><h4>Sri Lankan-Style Noodles</h4><p>Chicken, seafood, vegetable or egg noodles.</p></article></div></div>
+<div class="menu-block"><div class="heading"><span>03</span><div><small>FRESH & TROPICAL</small><h3>Fresh Juices</h3></div></div><div class="juice-grid">
+<article><img class="menu-photo" src="assets/pineapple-juice.jpg" alt="Fresh pineapple juice"><p>Fresh Pineapple Juice</p></article>
+<article><img class="menu-photo" src="assets/watermelon-juice.jpg" alt="Fresh watermelon juice"><p>Fresh Watermelon Juice</p></article>
+<article><img class="menu-photo" src="assets/passion-fruit-juice.jpg" alt="Fresh passion fruit juice"><p>Fresh Passion Fruit Juice</p></article>
+<article><img class="menu-photo" src="assets/papaya-juice.jpg" alt="Fresh papaya juice"><p>Fresh Papaya Juice</p></article>
+</div></div>
+<p class="note">For current availability and prices, please contact us directly.</p><a class="button dark" href="https://wa.me/94716455902?text=Hello%20Villa%20369%2C%20please%20share%20your%20food%20menu%20and%20prices.">Ask about the menu on WhatsApp</a></section>
+<section class="booking" id="book"><div class="booking-inner"><small>YOUR STAY STARTS HERE</small><h2>Book Your Stay at Villa 369</h2><p>Choose your preferred booking platform to check availability, view current rates and reserve the entire villa.</p><div class="booking-actions"><a class="button gold" href="https://www.booking.com/hotel/lk/villa-369-dickwella.en-gb.html" target="_blank" rel="noopener noreferrer">Book on Booking.com ↗</a><a class="button light" href="https://www.airbnb.com/rooms/1801290838687962058" target="_blank" rel="noopener noreferrer">Book on Airbnb ↗</a><a class="button outline" href="https://wa.me/94716455902?text=Hello%20Villa%20369%2C%20I%27d%20like%20to%20enquire%20about%20availability%20and%20rates%20for%20a%20stay.%20Please%20share%20the%20booking%20details." target="_blank" rel="noopener noreferrer">Enquire via WhatsApp ↗</a></div><p class="booking-note">Booking availability, prices and reservation conditions are shown by each booking platform.</p></div></section>
+<section class="contact"><div><small>WE'D LOVE TO HEAR FROM YOU</small><h2>Plan your visit.</h2><p>Contact Villa 369 for enquiries, food availability and bookings.</p></div><a class="button gold" href="https://wa.me/94716455902">Chat on WhatsApp</a></section>
+</main><footer><strong>VILLA 369 <span>DICKWELLA · SRI LANKA</span></strong><p>Discover. Explore. Experience.</p><a href="https://wa.me/94716455902">+94 71 645 5902</a></footer><script>
+  // Open the existing Explore section on page load without changing the layout.
+  window.addEventListener('load', () => {
+    const exploreSection = document.getElementById('explore');
+    if (exploreSection && !window.location.hash) {
+      window.scrollTo(0, exploreSection.offsetTop);
+    }
+  });
+</script>
+<script>
+  // Reveal property photos only when Gallery is selected or a property card is clicked.
+  document.addEventListener('DOMContentLoaded', () => {
+    const body = document.body;
+    const tabs = document.querySelectorAll('.tabs button');
+    const propertyCards = document.querySelectorAll('.property-card .property-card-link');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.filter === 'property') {
+          body.classList.add('show-property-photos');
+        } else {
+          body.classList.remove('show-property-photos');
+        }
+      });
+    });
+
+    propertyCards.forEach((card) => {
+      card.addEventListener('click', (event) => {
+        event.preventDefault();
+        body.classList.add('show-property-photos');
+      });
+    });
+  });
+</script>
+
+<script src="script.js"></script></body></html>
