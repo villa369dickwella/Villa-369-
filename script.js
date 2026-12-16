@@ -132,7 +132,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      applyFilter(tab.dataset.filter || 'all');
+      const filter = tab.dataset.filter || 'all';
+      // The Food Menu tab opens the dedicated menu and ordering website.
+      if (filter === 'food') {
+        window.location.href = 'https://villa369dickwella.github.io/Villa-369-Food-Menu/';
+        return;
+      }
+      applyFilter(filter);
     });
   });
 
