@@ -37,6 +37,44 @@ body.show-property-photos .cards .property-card .property-card-link > img {
 }
 
 </style>
+
+<style>
+/* Photographic category cards */
+.cards .art.photo-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  min-height: 170px;
+  padding: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  background-image: linear-gradient(180deg, rgba(10,25,20,.08) 15%, rgba(10,25,20,.68) 100%), var(--card-photo);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+.cards .art.photo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 35%, rgba(8,24,18,.24) 100%);
+}
+.cards .art.photo-card span {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-shadow: 0 1px 5px rgba(0,0,0,.45);
+}
+@media (max-width: 600px) {
+  .cards .art.photo-card { min-height: 155px; }
+}
+</style>
+
 </head>
 <body>
 <header><a class="brand" href="#home"><img alt="Villa 369 Dickwella" src="assets/villa369-logo-cropped.png"/></a><nav class="top-nav"><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#explore">Explore</a><a href="https://villa369dickwella.github.io/explore-dickwella./" rel="noopener noreferrer" target="_blank">South Coast Guide</a><a class="nav-book" href="#book">Book your stay</a><a class="nav-cta" href="https://wa.me/94716455902">WhatsApp us</a></nav><button aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle">☰</button></header>
@@ -159,11 +197,11 @@ body.show-property-photos .cards .property-card .property-card-link > img {
 <div class="card"><small>VILLA 369 · PROPERTY</small><h3>Bathroom lighting</h3><p>Soft ambient bathroom lighting.</p><span class="property-link">View property gallery ↗</span></div>
 </a>
 </article>
-<article data-category="food"><div class="art food">FRESHLY PREPARED</div><div class="card"><small>01</small><h3>Food Menu</h3><p>Explore our breakfast, dinner and fresh juice selections.</p><a href="#food-menu">View food menu ↗</a></div></article>
-<article data-category="Transport"><div class="art vehicle">Getting around Dickwella</div><div class="card"><small>02</small><h3>Transport</h3><p>Transport services and local travel arrangements.</p><b>COMING SOON</b></div></article>
-<article data-category="tours"><div class="art tour">LOCAL DISCOVERIES</div><div class="card"><small>03</small><h3>Tours</h3><p>Local places and tour information will be added soon.</p><b>COMING SOON</b></div></article>
-<article data-category="activities"><div class="art activity">MAKE MEMORIES</div><div class="card"><small>04</small><h3>Activities</h3><p>Activities and experiences will be added soon.</p><b>COMING SOON</b></div></article><article data-category="guide" class="south-coast-guide-card">
-<div class="art tour">DISCOVER THE SOUTH COAST</div>
+<article data-category="food"><div class="art food photo-card" role="img" aria-label="Traditional Sri Lankan breakfast" style="--card-photo:url('https://images.squarespace-cdn.com/content/v1/6900e22cb24ace0ead3921f9/e9a52c71-f64b-4edf-bfab-b8449b5dad31/ChatGPT%2BImage%2BOct%2B29%2C%2B2025%2C%2B11_53_48%2BAM.png')"><span>FRESHLY PREPARED</span></div><div class="card"><small>01</small><h3>Food Menu</h3><p>Explore our breakfast, dinner and fresh juice selections.</p><a href="#food-menu">View food menu ↗</a></div></article>
+<article data-category="Transport"><div class="art vehicle photo-card" role="img" aria-label="Tuk-tuk transport in Sri Lanka" style="--card-photo:url('https://travelnation.co.uk/sites/default/files/styles/responsive_fallback/public/sri_lanka_colombo_tuk_tuk.jpg?itok=WR6SrYAz')"><span>GETTING AROUND DICKWELLA</span></div><div class="card"><small>02</small><h3>Transport</h3><p>Transport services and local travel arrangements.</p><b>COMING SOON</b></div></article>
+<article data-category="tours"><div class="art tour photo-card" role="img" aria-label="Palm-lined beach on Sri Lanka’s south coast" style="--card-photo:url('https://d6qyz3em3b312.cloudfront.net/upload/images/media/2018/09/18/shutterstock_520965577.2048x1024.jpg')"><span>LOCAL DISCOVERIES</span></div><div class="card"><small>03</small><h3>Tours</h3><p>Local places and tour information will be added soon.</p><b>COMING SOON</b></div></article>
+<article data-category="activities"><div class="art activity photo-card" role="img" aria-label="Surfing on Sri Lanka’s south coast" style="--card-photo:url('https://www.drivethru.de/content/uploads/2021/11/drivethru-surfcamps-sri-lanka-surfsspots-weligama-1048x699.jpg')"><span>MAKE MEMORIES</span></div><div class="card"><small>04</small><h3>Activities</h3><p>Activities and experiences will be added soon.</p><b>COMING SOON</b></div></article><article data-category="guide" class="south-coast-guide-card">
+<div class="art tour photo-card" role="img" aria-label="Tropical beach near Dickwella" style="--card-photo:url('https://img.eximtours.cz/hotels/sri-lanka/sri-lanka/dickwella/dickwella-resort/dickwella-gallery-1500_0001_aerial-view-1.jpg')"><span>DISCOVER THE SOUTH COAST</span></div>
 <div class="card"><small>05</small><h3>Explore Dickwella</h3><p>Discover beautiful beaches, local attractions and memorable experiences along Sri Lanka’s South Coast.</p><a href="https://villa369dickwella.github.io/explore-dickwella./" target="_blank" rel="noopener noreferrer">Explore the South Coast ↗</a></div>
 </article></div></section>
 <section class="food" id="food-menu"><small>PREPARED WITH CARE</small><h2>Food Menu</h2><p class="lead">A selection of familiar favourites and Sri Lankan flavours.</p>
