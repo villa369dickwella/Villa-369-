@@ -42,6 +42,30 @@ body.show-property-photos .cards .property-card .property-card-link > img {
 .cards > article.property-card { display: none; }
 body.show-property-photos .cards > article.property-card { display: block; }
 .cards .property-card .property-card-link > img { display: block !important; }
+
+/* Navigation card image consistency: keep all three cards aligned */
+.cards > article.feature-card-clickable {
+  min-width: 0;
+  height: 100%;
+}
+.cards > article.feature-card-clickable > .card > img.feature-card-photo {
+  display: block !important;
+  width: 100% !important;
+  height: 190px !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover !important;
+  object-position: center center;
+}
+.cards > article.feature-card-clickable > .card {
+  height: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 640px) {
+  .cards > article.feature-card-clickable > .card > img.feature-card-photo {
+    height: 180px !important;
+  }
+}
+
 </style>
 </head>
 <body>
