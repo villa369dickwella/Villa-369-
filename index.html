@@ -74,6 +74,50 @@ body.show-property-photos .cards > article.property-card { display: block; }
 .direct-offer strong{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,4.2rem);line-height:1;color:#e2c47c}
 .direct-offer span:last-child{font-size:1rem;color:#f6f1e7}
 
+
+/* Ensure gallery photo captions are visible below every image */
+#explore .cards > article.property-card {
+  display: block;
+  min-width: 0;
+  height: auto !important;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(25, 45, 37, .10);
+  border-radius: 9px;
+}
+#explore .cards > article.property-card > .property-card-link {
+  display: block !important;
+  position: static !important;
+  height: auto !important;
+}
+#explore .cards > article.property-card > .property-card-link > img {
+  display: block !important;
+  width: 100% !important;
+  height: 220px !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover !important;
+}
+#explore .cards > article.property-card > .card {
+  display: block !important;
+  position: static !important;
+  height: auto !important;
+  min-height: 150px;
+  padding: 18px 16px 20px !important;
+  background: #fff !important;
+  color: #17251f !important;
+  box-sizing: border-box;
+}
+#explore .cards > article.property-card > .card h3,
+#explore .cards > article.property-card > .card p,
+#explore .cards > article.property-card > .card .eyebrow,
+#explore .cards > article.property-card > .card a {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#explore .cards > article.property-card > .card h3 { margin: 8px 0; color: #17251f !important; }
+#explore .cards > article.property-card > .card p { margin: 8px 0 12px; color: #6f716d !important; }
+
 </style>
 <style>
 .villa-gallery{padding:76px 6%;background:#f7f5ef;color:#18352d;scroll-margin-top:90px}
