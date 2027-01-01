@@ -256,4 +256,27 @@ document.addEventListener('DOMContentLoaded', function () {
   buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
   applyFilter('all');
 });
-</script></body></html>
+</script>
+<script>
+/* Make the Explore Villa 369 feature card open the property gallery */
+document.addEventListener('DOMContentLoaded', function () {
+  const villaCard = document.querySelector('.cards > article[data-category="villa"]');
+  const galleryTab = document.querySelector('.tabs button[data-filter="property"]');
+  if (!villaCard || !galleryTab) return;
+
+  villaCard.querySelectorAll('a').forEach(function (link) {
+    link.href = '#gallery';
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      galleryTab.click();
+      const gallery = document.querySelector('#gallery') ||
+                      document.querySelector('.property-card');
+      if (gallery) {
+        gallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+});
+</script>
+
+</body></html>
