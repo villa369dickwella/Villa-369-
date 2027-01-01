@@ -260,24 +260,34 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!section) return;
   const buttons = section.querySelectorAll('.tabs button');
   const cards = section.querySelectorAll('.cards > article');
+
   function applyFilter(filter) {
+    const showGallery = filter === 'property';
+    document.body.classList.toggle('show-property-photos', showGallery);
+
     buttons.forEach(button => {
       const active = button.dataset.filter === filter;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+
     cards.forEach(card => {
-      const category = card.dataset.category || '';
       const isPhoto = card.classList.contains('property-card');
+      const category = card.dataset.category || '';
       const show = filter === 'all'
         ? !isPhoto
-        : filter === 'property'
+        : showGallery
           ? isPhoto
           : category === filter;
-      card.style.display = show ? '' : 'none';
+      card.style.display = show ? (isPhoto ? 'block' : '') : 'none';
     });
   }
-  buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => applyFilter(button.dataset.filter));
+  });
+
+  // Keep the default view clean; photos appear only after Gallery is selected.
   applyFilter('all');
 });
 </script></body></html>
