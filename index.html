@@ -334,4 +334,35 @@ document.addEventListener('DOMContentLoaded', function () {
   // Keep the default view clean; photos appear only after Gallery is selected.
   applyFilter('all');
 });
-</script></body></html>
+</script>\n<script>
+// Reliable gallery navigation: all property-gallery links and the
+// "Explore Villa 369" feature card open the Gallery tab.
+document.addEventListener('DOMContentLoaded', function () {
+  const section = document.getElementById('explore');
+  if (!section) return;
+
+  const galleryTab = section.querySelector('.tabs button[data-filter="property"]');
+  if (!galleryTab) return;
+
+  function openGallery(event) {
+    event.preventDefault();
+    galleryTab.click();
+    document.body.classList.add('show-property-photos');
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest('a');
+    if (!link) return;
+
+    const isPropertyGalleryLink = link.matches('.property-card-link') ||
+      link.getAttribute('href') === '#gallery';
+    const isExploreVillaLink = link.closest('.feature-card-clickable') &&
+      /Explore Villa 369|View property gallery/i.test(link.textContent.trim());
+
+    if (isPropertyGalleryLink || isExploreVillaLink) openGallery(event);
+  });
+});
+</script>
+
+</body></html>
